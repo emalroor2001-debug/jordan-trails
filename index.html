@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسارات الأردن | Jordan Trails</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --terracotta: #C66844;
+      --olive: #3A5A40;
+      --wa-green: #25D366;
+      --ink: #1F2421;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(198,104,68,0.08), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(58,90,64,0.07), transparent 40%);
+      color: var(--ink);
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+    .clay-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FAF5EE 100%);
+      border-radius: 28px;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow:
+        12px 16px 32px rgba(139,108,82,0.12),
+        -6px -6px 18px rgba(255,255,255,0.95),
+        inset 0 2px 4px rgba(255,255,255,0.85);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .clay-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        16px 22px 40px rgba(139,108,82,0.18),
+        -8px -8px 22px rgba(255,255,255,0.95);
+    }
+    .clay-pill {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.95);
+      box-shadow: 0 12px 30px rgba(139,108,82,0.12);
+    }
+    .clay-btn-primary {
+      background: linear-gradient(145deg, #D27651, #B85D3B);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(184,93,59,0.32), inset 0 2px 3px rgba(255,255,255,0.3);
+    }
+    .clay-btn-primary:hover { filter: brightness(1.04); transform: translateY(-2px); }
+    .clay-btn-secondary {
+      background: linear-gradient(145deg, #FFFFFF, #F5EEE5);
+      color: var(--ink);
+      border: 1px solid rgba(198,104,68,0.2);
+      box-shadow: 0 8px 18px rgba(139,108,82,0.1);
+    }
+    .clay-btn-wa {
+      background: linear-gradient(145deg, #2EE070, #20BD5A);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(37,211,102,0.34), inset 0 2px 3px rgba(255,255,255,0.35);
+    }
+    .clay-btn-wa:hover { filter: brightness(1.04); transform: translateY(-2px); }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-soft { animation: floatSoft 5.5s ease-in-out infinite; }
+    .img-blend { mix-blend-mode: multiply; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-4 z-40 px-4">
+    <nav class="clay-pill max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 font-extrabold text-base sm:text-lg text-[#B85D3B]">
+        <span class="w-9 h-9 rounded-2xl bg-[#B85D3B]/10 flex items-center justify-center text-lg">🧭</span>
+        <span data-i18n="brand">مسارات الأردن</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-bold text-[#2F4238]">
+        <a href="#golden" class="hover:text-[#B85D3B] transition" data-i18n="nav_golden">المثلث الذهبي</a>
+        <a href="#jannah" class="hover:text-[#B85D3B] transition" data-i18n="nav_jannah">أردننا جنة</a>
+        <a href="#booking" class="hover:text-[#B85D3B] transition" data-i18n="nav_booking">احجز الآن</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langToggle" class="clay-btn-secondary px-3.5 py-2 rounded-full text-xs font-bold transition">
+          EN
+        </button>
+        <a id="navWaBtn" href="#" target="_blank" rel="noopener" class="clay-btn-wa px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="max-w-6xl mx-auto px-4 pt-10 pb-14 md:pt-16 md:pb-20">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="text-center md:text-start space-y-6">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 text-[#3A5A40] text-xs font-bold shadow-sm border border-[#3A5A40]/10">
+          🇯🇴 <span data-i18n="hero_badge">رحلات تفاعلية داخل الأردن</span>
+        </span>
+        <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight text-[#1F2421]" data-i18n="hero_title">
+          اكتشف الأردن بأبعاد جديدة
+        </h1>
+        <p class="text-base sm:text-lg text-[#4A504C] max-w-xl mx-auto md:mx-0" data-i18n="hero_desc">
+          مسارات تفاعلية لأجمل الرحلات والتجارب التراثية في كافة محافظات المملكة، بحجز سريع ومباشر عبر واتساب.
+        </p>
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+          <a href="#jannah" class="clay-btn-primary px-6 py-3 rounded-full text-sm font-bold transition" data-i18n="cta_jannah">
+            رحلات أردننا جنة
+          </a>
+          <a href="#golden" class="clay-btn-secondary px-6 py-3 rounded-full text-sm font-bold transition" data-i18n="cta_golden">
+            ✨ المثلث الذهبي
+          </a>
+          <a id="heroWaBtn" href="#" target="_blank" rel="noopener" class="clay-btn-wa px-6 py-3 rounded-full text-sm font-bold transition" data-i18n="cta_wa">
+            احجز عبر واتساب
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero 3D Diorama -->
+      <div class="flex justify-center">
+        <div class="relative w-full max-w-md float-soft">
+          <img src="images/hero.jpg" alt="Jordan 3D Island" class="w-full h-auto rounded-3xl img-blend" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Golden Triangle Signature Card (No Price) -->
+  <section id="golden" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="clay-card p-6 sm:p-10 relative overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#B85D3B] text-white text-xs font-bold mb-3">
+            🔥 <span data-i18n="golden_badge">الأكثر طلباً</span>
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F2421]" data-i18n="golden_title">
+            المثلث الذهبي: البتراء • وادي رم • العقبة
+          </h2>
+          <p class="text-sm sm:text-base text-[#3A5A40] font-bold mt-1" data-i18n="golden_duration">
+            يومان / ليلة واحدة — الرحلة الأقوى
+          </p>
+        </div>
+        <a id="goldenWaBtn" href="#" target="_blank" rel="noopener" class="clay-btn-wa px-6 py-3.5 rounded-full text-sm font-bold transition" data-i18n="golden_btn">
+          اسأل عن السعر والحجز عبر واتساب
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div class="space-y-3 text-sm sm:text-base text-[#3C423E]">
+          <div class="p-4 rounded-2xl bg-[#FAF6F0]">
+            <strong class="text-[#B85D3B]" data-i18n="golden_d1_label">اليوم الأول:</strong>
+            <span data-i18n="golden_d1_desc">زيارة المدينة الوردية البتراء، ثم التوجه إلى سحر وادي رم للمبيت وتناول وجبتي العشاء والفطور في رم.</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FAF6F0]">
+            <strong class="text-[#3A5A40]" data-i18n="golden_d2_label">اليوم الثاني:</strong>
+            <span data-i18n="golden_d2_desc">جولة ممتعة وزيارة عروس البحر الأحمر العقبة.</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-[#FAF6F0] p-2 text-center">
+            <img src="images/petra.jpg" alt="Petra" class="w-full aspect-square object-contain img-blend" />
+            <span class="text-xs font-bold block mt-1" data-i18n="lbl_petra">البتراء</span>
+          </div>
+          <div class="rounded-2xl bg-[#FAF6F0] p-2 text-center">
+            <img src="images/rum.jpg" alt="Wadi Rum" class="w-full aspect-square object-contain img-blend" />
+            <span class="text-xs font-bold block mt-1" data-i18n="lbl_rum">وادي رم</span>
+          </div>
+          <div class="rounded-2xl bg-[#FAF6F0] p-2 text-center">
+            <img src="images/aqaba.jpg" alt="Aqaba" class="w-full aspect-square object-contain img-blend" />
+            <span class="text-xs font-bold block mt-1" data-i18n="lbl_aqaba">العقبة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jannah.jo Day Trips -->
+  <section id="jannah" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#1F2421]" data-i18n="jannah_title">
+        برنامج أردننا جنة
+      </h2>
+      <p class="text-base text-[#4A504C] font-semibold" data-i18n="jannah_subtitle">
+        رحلات يومية وأسبوعية إلى كافة محافظات المملكة
+      </p>
+      <div class="inline-flex flex-wrap justify-center items-center gap-2 px-5 py-2.5 rounded-2xl bg-white shadow-sm border border-[#3A5A40]/15 text-xs sm:text-sm font-bold text-[#3A5A40]">
+        <span data-i18n="jannah_price_badge">10 دنانير للبالغ • 5 دنانير للأطفال (أقل من 10 سنوات)</span>
+        <span class="text-[#B85D3B]">•</span>
+        <span data-i18n="jannah_includes">شاملة المواصلات، الدخوليات، ووجبة الغداء</span>
+      </div>
+    </div>
+
+    <div id="toursGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </section>
+
+  <!-- Quick Booking Form -->
+  <section id="booking" class="max-w-3xl mx-auto px-4 pb-20">
+    <div class="clay-card p-6 sm:p-10">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1F2421]" data-i18n="book_title">نموذج الحجز السريع</h2>
+        <p class="text-sm text-[#4A504C] mt-2" data-i18n="book_sub">اختر رحلتك وأرسل التفاصيل مباشرة عبر واتساب</p>
+      </div>
+      <form id="bookingForm" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="f_name">الاسم</label>
+            <input id="fName" type="text" required class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E5DACB] px-4 py-3 text-sm focus:outline-none focus:border-[#B85D3B]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="f_date">التاريخ المفضل</label>
+            <input id="fDate" type="date" required class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E5DACB] px-4 py-3 text-sm focus:outline-none focus:border-[#B85D3B]" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="f_adults">عدد البالغين</label>
+            <input id="fAdults" type="number" min="1" value="1" class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E5DACB] px-4 py-3 text-sm focus:outline-none focus:border-[#B85D3B]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="f_kids">أطفال (أقل من 10)</label>
+            <input id="fKids" type="number" min="0" value="0" class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E5DACB] px-4 py-3 text-sm focus:outline-none focus:border-[#B85D3B]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5" data-i18n="f_dest">الوجهة</label>
+            <select id="fDest" class="w-full rounded-2xl bg-[#FAF6F0] border border-[#E5DACB] px-4 py-3 text-sm focus:outline-none focus:border-[#B85D3B]"></select>
+          </div>
+        </div>
+        <div id="estimateBox" class="p-4 rounded-2xl bg-[#3A5A40]/10 text-[#2F4238] text-sm font-bold text-center"></div>
+        <button type="submit" class="w-full clay-btn-wa py-3.5 rounded-full text-sm sm:text-base font-bold transition" data-i18n="f_submit">
+          إرسال الطلب عبر واتساب
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center pb-10 px-4 text-xs text-[#6B726D]">
+    <p>© 2026 مسارات الأردن | Jordan Trails — WhatsApp: +962 7 7804 3076</p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a id="floatWaBtn" href="#" target="_blank" rel="noopener" class="fixed bottom-5 start-5 z-50 clay-btn-wa px-5 py-3 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+    <span>💬</span>
+    <span data-i18n="float_wa">تواصل معنا مباشرة</span>
+  </a>
+
+  <script>
+    const SITE_DATA = {
+      whatsapp: "962778043076",
+      adultPrice: 10,
+      kidPrice: 5,
+      tours: [
+        {
+          id: "salt", img: "images/salt.jpg",
+          ar: { name: "السلط", desc: "عبق التراث وشارع الحمام والبيوت الصفراء." },
+          en: { name: "As-Salt", desc: "Heritage walk, Al-Hammam St & yellow limestone homes." }
+        },
+        {
+          id: "amman", img: "images/amman.jpg",
+          ar: { name: "عمّان", desc: "المدرج الروماني وجبل القلعة ووسط البلد." },
+          en: { name: "Amman", desc: "Roman Theater, Citadel & vibrant Downtown." }
+        },
+        {
+          id: "madaba", img: "images/madaba.jpg",
+          ar: { name: "مادبا", desc: "مدينة الفسيفساء والمعالم التاريخية العريقة." },
+          en: { name: "Madaba", desc: "The iconic City of Mosaics and heritage." }
+        },
+        {
+          id: "shobak", img: "images/shobak.jpg",
+          ar: { name: "الشوبك", desc: "قلعة الشوبك التاريخية وإطلالات الجنوب." },
+          en: { name: "Shobak", desc: "Historic Shobak Castle and southern views." }
+        },
+        {
+          id: "ajloun", img: "images/ajloun.jpg",
+          ar: { name: "عجلون", desc: "غابات عجلون الخضراء وقلعة الربض." },
+          en: { name: "Ajloun", desc: "Lush pine forests and historic Ajloun Castle." }
+        },
+        {
+          id: "azraq", img: "images/azraq.jpg",
+          ar: { name: "الأزرق", desc: "واحة الأزرق المائية وقلعة الأزرق البازلتية." },
+          en: { name: "Azraq", desc: "Azraq oasis wetland and basalt stone castle." }
+        },
+        {
+          id: "karak", img: "images/karak.jpg",
+          ar: { name: "الكرك", desc: "قلعة الكرك التاريخية الشامخة على التلة." },
+          en: { name: "Al-Karak", desc: "Majestic historic Karak Castle on the hilltop." }
+        }
+      ],
+      i18n: {
+        ar: {
+          brand: "مسارات الأردن",
+          nav_golden: "المثلث الذهبي",
+          nav_jannah: "أردننا جنة",
+          nav_booking: "احجز الآن",
+          hero_badge: "رحلات تفاعلية داخل الأردن",
+          hero_title: "اكتشف الأردن بأبعاد جديدة",
+          hero_desc: "مسارات تفاعلية لأجمل الرحلات والتجارب التراثية في كافة محافظات المملكة، بحجز سريع ومباشر عبر واتساب.",
+          cta_jannah: "رحلات أردننا جنة",
+          cta_golden: "✨ المثلث الذهبي",
+          cta_wa: "احجز عبر واتساب",
+          golden_badge: "الأكثر طلباً",
+          golden_title: "المثلث الذهبي: البتراء • وادي رم • العقبة",
+          golden_duration: "يومان / ليلة واحدة — الرحلة الأقوى",
+          golden_btn: "اسأل عن السعر والحجز عبر واتساب",
+          golden_d1_label: "اليوم الأول:",
+          golden_d1_desc: "زيارة المدينة الوردية البتراء، ثم التوجه إلى سحر وادي رم للمبيت وتناول وجبتي العشاء والفطور في رم.",
+          golden_d2_label: "اليوم الثاني:",
+          golden_d2_desc: "جولة ممتعة وزيارة عروس البحر الأحمر العقبة.",
+          lbl_petra: "البتراء",
+          lbl_rum: "وادي رم",
+          lbl_aqaba: "العقبة",
+          jannah_title: "برنامج أردننا جنة",
+          jannah_subtitle: "رحلات يومية وأسبوعية إلى كافة محافظات المملكة",
+          jannah_price_badge: "10 دنانير للبالغ • 5 دنانير للأطفال (أقل من 10 سنوات)",
+          jannah_includes: "شاملة المواصلات، الدخوليات، ووجبة الغداء",
+          card_btn: "احجز عبر واتساب",
+          card_price: "10 د.أ بالغ • 5 د.أ طفل",
+          book_title: "نموذج الحجز السريع",
+          book_sub: "اختر رحلتك وأرسل التفاصيل مباشرة عبر واتساب",
+          f_name: "الاسم",
+          f_date: "التاريخ المفضل",
+          f_adults: "عدد البالغين",
+          f_kids: "أطفال (أقل من 10)",
+          f_dest: "الوجهة",
+          f_submit: "إرسال الطلب عبر واتساب",
+          float_wa: "تواصل معنا مباشرة",
+          opt_golden: "المثلث الذهبي (البتراء • رم • العقبة)",
+          opt_other: "محافظات أخرى (عند الطلب)"
+        },
+        en: {
+          brand: "Jordan Trails",
+          nav_golden: "Golden Triangle",
+          nav_jannah: "Jannah.jo",
+          nav_booking: "Book Now",
+          hero_badge: "Interactive Tours Across Jordan",
+          hero_title: "Discover Jordan in 3D",
+          hero_desc: "Interactive routes for Jordan’s finest trips and heritage experiences across all governorates, booked directly on WhatsApp.",
+          cta_jannah: "Jannah.jo Day Trips",
+          cta_golden: "✨ Golden Triangle",
+          cta_wa: "Book on WhatsApp",
+          golden_badge: "Most Popular",
+          golden_title: "Golden Triangle: Petra • Wadi Rum • Aqaba",
+          golden_duration: "2 Days / 1 Night — Signature Tour",
+          golden_btn: "Ask for Price & Book on WhatsApp",
+          golden_d1_label: "Day 1:",
+          golden_d1_desc: "Visit the rose-red city of Petra, then head to Wadi Rum for an overnight stay with dinner and breakfast.",
+          golden_d2_label: "Day 2:",
+          golden_d2_desc: "A relaxing visit to the Red Sea coastal city of Aqaba.",
+          lbl_petra: "Petra",
+          lbl_rum: "Wadi Rum",
+          lbl_aqaba: "Aqaba",
+          jannah_title: "Jannah.jo Program",
+          jannah_subtitle: "Day trips to all governorates across Jordan",
+          jannah_price_badge: "10 JOD Adults • 5 JOD Children (Under 10 yrs)",
+          jannah_includes: "Includes transport, entry fees & lunch",
+          card_btn: "Book on WhatsApp",
+          card_price: "10 JOD Adult • 5 JOD Child",
+          book_title: "Quick Booking Form",
+          book_sub: "Pick your trip and send your details directly on WhatsApp",
+          f_name: "Name",
+          f_date: "Preferred Date",
+          f_adults: "Adults",
+          f_kids: "Children (Under 10)",
+          f_dest: "Destination",
+          f_submit: "Send Request via WhatsApp",
+          float_wa: "Chat with us directly",
+          opt_golden: "Golden Triangle (Petra • Rum • Aqaba)",
+          opt_other: "Other Governorates (On Request)"
+        }
+      }
+    };
+
+    let lang = "ar";
+    const waUrl = (msg) => `https://wa.me/${SITE_DATA.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+    function render() {
+      const t = SITE_DATA.i18n[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = lang === "ar" ? "EN" : "عربي";
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      const generalMsg = lang === "ar"
+        ? "مرحباً، أود الاستفسار عن رحلات مسارات الأردن."
+        : "Hello, I would like to inquire about Jordan Trails trips.";
+      ["navWaBtn", "heroWaBtn", "floatWaBtn"].forEach((id) => {
+        document.getElementById(id).href = waUrl(generalMsg);
+      });
+
+      const goldenMsg = lang === "ar"
+        ? "مرحباً، أود الاستفسار عن سعر وحجز رحلة المثلث الذهبي (البتراء، مبيت وعشاء وفطور في وادي رم، والعقبة)."
+        : "Hello, I would like to ask about the price and booking for the Golden Triangle tour (Petra, Wadi Rum overnight with dinner & breakfast, and Aqaba).";
+      document.getElementById("goldenWaBtn").href = waUrl(goldenMsg);
+
+      const grid = document.getElementById("toursGrid");
+      grid.innerHTML = SITE_DATA.tours.map((tour) => {
+        const info = tour[lang];
+        const msg = lang === "ar"
+          ? `مرحباً، أود حجز رحلة ${info.name} ضمن برنامج أردننا جنة (10 د.أ بالغ / 5 د.أ طفل).`
+          : `Hello, I would like to book the ${info.name} trip under Jannah.jo (10 JOD Adult / 5 JOD Child).`;
+        return `
+          <div class="clay-card p-4 flex flex-col justify-between text-center">
+            <div>
+              <div class="rounded-2xl bg-[#FAF6F0] p-2 mb-3">
+                <img src="${tour.img}" alt="${info.name}" class="w-full aspect-square object-contain img-blend" />
+              </div>
+              <h3 class="font-extrabold text-lg text-[#1F2421]">${info.name}</h3>
+              <p class="text-xs text-[#4A504C] mt-1 min-h-[34px]">${info.desc}</p>
+              <div class="inline-block mt-3 px-3 py-1 rounded-full bg-[#3A5A40]/10 text-[#3A5A40] text-[11px] font-bold">
+                ${t.card_price}
+              </div>
+            </div>
+            <a href="${waUrl(msg)}" target="_blank" rel="noopener" class="clay-btn-wa mt-4 py-2.5 px-4 rounded-full text-xs font-bold block transition">
+              ${t.card_btn}
+            </a>
+          </div>
+        `;
+      }).join("");
+
+      const select = document.getElementById("fDest");
+      const prev = select.value;
+      select.innerHTML = [
+        `<option value="golden">${t.opt_golden}</option>`,
+        ...SITE_DATA.tours.map((x) => `<option value="${x.id}">${x[lang].name}</option>`),
+        `<option value="other">${t.opt_other}</option>`
+      ].join("");
+      if (prev) select.value = prev;
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const dest = document.getElementById("fDest").value;
+      const adults = Math.max(1, parseInt(document.getElementById("fAdults").value || "1", 10));
+      const kids = Math.max(0, parseInt(document.getElementById("fKids").value || "0", 10));
+      const box = document.getElementById("estimateBox");
+
+      if (dest === "golden" || dest === "other") {
+        box.textContent = lang === "ar"
+          ? "سيتم إرسال استفسارك مباشرة لتأكيد السعر والتفاصيل عبر واتساب."
+          : "Your inquiry will be sent directly to confirm price and details on WhatsApp.";
+      } else {
+        const total = adults * SITE_DATA.adultPrice + kids * SITE_DATA.kidPrice;
+        box.textContent = lang === "ar"
+          ? `التكلفة التقديرية (أردننا جنة): ${total} دينار أردني`
+          : `Estimated Total (Jannah.jo): ${total} JOD`;
+      }
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      render();
+    });
+    ["fDest", "fAdults", "fKids"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateEstimate);
+      document.getElementById(id).addEventListener("change", updateEstimate);
+    });
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const date = document.getElementById("fDate").value;
+      const adults = Math.max(1, parseInt(document.getElementById("fAdults").value || "1", 10));
+      const kids = Math.max(0, parseInt(document.getElementById("fKids").value || "0", 10));
+      const destEl = document.getElementById("fDest");
+      const destVal = destEl.value;
+      const destLabel = destEl.options[destEl.selectedIndex].text;
+
+      let msg = "";
+      if (destVal === "golden" || destVal === "other") {
+        msg = lang === "ar"
+          ? `مرحباً، أود الاستفسار عن السعر والحجز:\nالاسم: ${name}\nالرحلة: ${destLabel}\nالبالغين: ${adults}\nالأطفال: ${kids}\nالتاريخ: ${date}`
+          : `Hello, I'd like to ask about the price and book:\nName: ${name}\nTrip: ${destLabel}\nAdults: ${adults}\nChildren: ${kids}\nDate: ${date}`;
+      } else {
+        const total = adults * SITE_DATA.adultPrice + kids * SITE_DATA.kidPrice;
+        msg = lang === "ar"
+          ? `مرحباً، أود حجز رحلة ضمن برنامج أردننا جنة:\nالاسم: ${name}\nالوجهة: ${destLabel}\nالبالغين: ${adults}\nالأطفال: ${kids}\nالتاريخ: ${date}\nالتكلفة التقديرية: ${total} دينار أردني`
+          : `Hello, I'd like to book a Jannah.jo trip:\nName: ${name}\nDestination: ${destLabel}\nAdults: ${adults}\nChildren: ${kids}\nDate: ${date}\nEstimated Total: ${total} JOD`;
+      }
+      window.open(waUrl(msg), "_blank");
+    });
+
+    render();
+  </script>
+</body>
+</html>
